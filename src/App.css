@@ -14,9 +14,7 @@
   --accent-ink: #1b2512;
   --header: rgba(245, 246, 241, 0.82);
   --shadow: 0 24px 70px rgba(27, 35, 22, 0.12);
-  --pointer-x: 50vw;
-  --pointer-y: 33vh;
-  --cursor-glow: rgba(182, 230, 91, 0.2);
+  --fragment-ink: rgba(82, 96, 71, 0.55);
 }
 
 :root[data-theme="dark"] {
@@ -31,7 +29,7 @@
   --accent-ink: #17200d;
   --header: rgba(17, 20, 16, 0.82);
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
-  --cursor-glow: rgba(196, 238, 114, 0.13);
+  --fragment-ink: rgba(194, 211, 157, 0.62);
 }
 
 * {
@@ -51,17 +49,23 @@ body {
   transition: background-color 220ms ease, color 220ms ease;
 }
 
-body::before {
+.background-fragments {
   position: fixed;
   z-index: 0;
   inset: 0;
-  background: radial-gradient(
-    620px circle at var(--pointer-x) var(--pointer-y),
-    var(--cursor-glow),
-    transparent 72%
-  );
-  content: "";
+  width: 100vw;
+  height: 100vh;
   pointer-events: none;
+  opacity: 0.35;
+}
+
+.hero-greeting {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
 }
 
 #root {
@@ -101,9 +105,17 @@ a:focus-visible {
 }
 
 .site-shell {
+  position: relative;
+  isolation: isolate;
   overflow: clip;
   background: transparent;
   color: var(--ink);
+}
+
+.site-shell > main,
+.site-shell > .site-footer {
+  position: relative;
+  z-index: 1;
 }
 
 .container {
@@ -526,7 +538,7 @@ a:focus-visible {
 
 .project-section {
   border-top: 1px solid var(--line);
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
 }
 
 .project-toolbar {
@@ -699,7 +711,7 @@ a:focus-visible {
 .skills-section {
   background:
     radial-gradient(ellipse at 90% 15%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 32%),
-    var(--page);
+    color-mix(in srgb, var(--page) 86%, transparent);
 }
 
 .skills-layout {
@@ -828,7 +840,7 @@ a:focus-visible {
 
 .contact-section {
   padding-top: 0;
-  background: var(--page);
+  background: color-mix(in srgb, var(--page) 86%, transparent);
 }
 
 .contact-panel {
@@ -1115,5 +1127,9 @@ a:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .background-fragments {
+    display: none;
   }
 }

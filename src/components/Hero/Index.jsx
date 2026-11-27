@@ -8,6 +8,9 @@ const Hero = () => (
         <span className="availability-dot" aria-hidden="true" />
         Software developer · India
       </p>
+      <p className="hero-greeting">
+        Namaste.
+      </p>
       <h1 className="hero-title" id="hero-title">
         Ideas into
         <span>useful software.</span>
