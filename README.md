@@ -49,28 +49,28 @@ Portfolio/
 ├── package.json
 ├── vite.config.js
 ├── README.md
-└── package-lock.json
+└── pnpm-lock.yaml
 ```
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18+
-- npm
+- Node.js 20.19+ or 22.12+
+- pnpm 10 (run `corepack enable` if Corepack is installed)
 
 ### Installation
 
 ```bash
 git clone https://github.com/Bokka-kartik/Portfolio.git
 cd Portfolio
-npm install
+pnpm install --frozen-lockfile
 ```
 
 ### Run locally
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 The app will run in development mode, usually at:
