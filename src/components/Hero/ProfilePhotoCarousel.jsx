@@ -11,9 +11,18 @@ const photos = [
 
 const ProfilePhotoCarousel = () => {
   const [current, setCurrent] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(
-    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  const [reducedMotion] = useState(() =>
+    window.matchMedia("(prefers-reduced-motion: reduce)"),
   );
+  const [isPlaying, setIsPlaying] = useState(() => !reducedMotion.matches);
+
+  useEffect(() => {
+    const pauseForReducedMotion = (event) => {
+      if (event.matches) setIsPlaying(false);
+    };
+    reducedMotion.addEventListener("change", pauseForReducedMotion);
+    return () => reducedMotion.removeEventListener("change", pauseForReducedMotion);
+  }, [reducedMotion]);
 
   useEffect(() => {
     if (!isPlaying) return undefined;

@@ -42,7 +42,6 @@ const projects = [
     description:
       "Containerizes a React + Vite app with a multi-stage Docker build and Nginx production server.",
     type: "Developer Tools",
-    repoUrl: "https://github.com/Bokka-kartik/Docker_Learning",
     liveUrl: "https://docker-learning-orcin.vercel.app",
   },
   {
@@ -57,14 +56,12 @@ const projects = [
     description:
       "Independent React, TypeScript, and GraphQL projects, including a reusable React component library.",
     type: "Learning",
-    repoUrl: "https://github.com/Bokka-kartik/Web-Development-Projects",
   },
   {
     title: "Java Projects",
     description:
       "Java learning workspace with Hibernate, JDBC and Servlets, plus a Spring Boot student job portal.",
     type: "Learning",
-    repoUrl: "https://github.com/Bokka-kartik/My_Java_Learning",
   },
 ];
 
