@@ -5,24 +5,28 @@ const getInitialTheme = () => {
   try {
     return window.localStorage.getItem("theme") === "dark" ? "dark" : "light";
   } catch {
-    return "light";
+    return null;
   }
 };
 
 const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState(getInitialTheme);
+  const [preference, setPreference] = useState(getInitialTheme);
+  const theme = preference ?? "light";
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    // An unreadable preference may still be writable. Don't overwrite it on load.
+    if (preference === null) return;
+
     try {
       window.localStorage.setItem("theme", theme);
     } catch {
-      // Keep the theme in memory when storage is unavailable.
+      // Keep the session theme even when the browser blocks persistence.
     }
-  }, [theme]);
+  }, [preference, theme]);
 
   const toggleTheme = () => {
-    setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"));
+    setPreference((currentTheme) => (currentTheme === "dark" ? "light" : "dark"));
   };
 
   return (

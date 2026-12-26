@@ -56,7 +56,7 @@ Portfolio/
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 24 LTS (recommended). The locked Vite and ESLint versions together require `^20.19.0 || ^22.13.0 || >=24`.
 - npm
 
 ### Installation
@@ -64,7 +64,7 @@ Portfolio/
 ```bash
 git clone https://github.com/Bokka-kartik/Portfolio.git
 cd Portfolio
-npm install
+npm ci
 ```
 
 ### Run locally
@@ -78,6 +78,16 @@ The app will run in development mode, usually at:
 ```txt
 http://localhost:5173/
 ```
+
+### Check the production build
+
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
+Open the local preview URL and run [the browser checks](tests/preview.js) in its developer console. They exercise theme storage failures, reduced motion, filters and project links.
 
 ## Deployment
 

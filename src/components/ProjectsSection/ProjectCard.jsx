@@ -31,16 +31,20 @@ const ProjectCard = ({ project, index }) => {
         <span className="project-category">{project.type}</span>
         <h3 className="project-title">{project.title}</h3>
         <p className="project-description">{project.description}</p>
-        <div className="project-links">
-          <a href={project.repoUrl} target="_blank" rel="noreferrer">
-            GitHub <ArrowUpRight size={14} aria-hidden="true" />
-          </a>
-          {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noreferrer">
-              Live demo <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          )}
-        </div>
+        {(project.repoUrl || project.liveUrl) && (
+          <div className="project-links">
+            {project.repoUrl && (
+              <a href={project.repoUrl} target="_blank" rel="noreferrer">
+                GitHub <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            )}
+            {project.liveUrl && (
+              <a href={project.liveUrl} target="_blank" rel="noreferrer">
+                Live demo <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </article>
   );

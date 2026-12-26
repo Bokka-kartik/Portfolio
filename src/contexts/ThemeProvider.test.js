@@ -15,6 +15,7 @@ function denied() {
   throw new Error("Storage denied");
 }
 
+const blockedReadWrites = [];
 const saved = new Map([["theme", "dark"]]);
 const working = {
   localStorage: { getItem: saved.get.bind(saved), setItem: saved.set.bind(saved) },
@@ -23,7 +24,7 @@ const working = {
 for (const [name, browser, initial, toggled] of [
   ["no storage", {}, "light", "dark"],
   ["a blocked getter", { get localStorage() { return denied(); } }, "light", "dark"],
-  ["a blocked read", { localStorage: { getItem: denied, setItem() {} } }, "light", "dark"],
+  ["a blocked read", { localStorage: { getItem: denied, setItem: (...args) => blockedReadWrites.push(args) } }, "light", "dark"],
   ["a blocked write", { localStorage: { getItem: () => "dark", setItem: denied } }, "dark", "light"],
   ["working storage", working, "dark", "light"],
 ]) {
@@ -52,9 +53,11 @@ for (const [name, browser, initial, toggled] of [
     await act(() => root.render(createElement(ThemeProvider, null, createElement(Consumer))));
     assert.equal(current.theme, initial);
     assert.equal(document.documentElement.dataset.theme, initial);
+    if (name === "a blocked read") assert.deepEqual(blockedReadWrites, []);
     await act(() => current.toggleTheme());
     assert.equal(current.theme, toggled);
     assert.equal(document.documentElement.dataset.theme, toggled);
     if (browser === working) assert.equal(saved.get("theme"), toggled);
+    if (name === "a blocked read") assert.deepEqual(blockedReadWrites, [["theme", "dark"]]);
   });
 }
