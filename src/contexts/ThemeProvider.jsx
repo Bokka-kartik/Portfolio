@@ -1,15 +1,24 @@
 import { useEffect, useState } from "react";
 import { ThemeContext } from "./ThemeContext";
 
-const getInitialTheme = () =>
-  window.localStorage.getItem("theme") === "dark" ? "dark" : "light";
+const getInitialTheme = () => {
+  try {
+    return window.localStorage.getItem("theme") === "dark" ? "dark" : "light";
+  } catch {
+    return "light";
+  }
+};
 
 const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(getInitialTheme);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    window.localStorage.setItem("theme", theme);
+    try {
+      window.localStorage.setItem("theme", theme);
+    } catch {
+      // Keep the theme in memory when storage is unavailable.
+    }
   }, [theme]);
 
   const toggleTheme = () => {
